@@ -1,16 +1,12 @@
-const express = require('express');
-const axios = require('axios');
+const express = require("express");
 const app = express();
-const backendURL = process.env.BACKEND_URL || 'http://backend:3001';
+const PORT = 3000;
 
-app.get('/', async (req, res) => {
-    try {
-        const response = await axios.get(`${backendURL}/data`);
-        res.send(`Frontend here! Backend says: ${response.data}`);
-    } catch (err) {
-        res.send(`Frontend here! Backend is down.`);
-    }
+app.get("/", (req, res) => {
+  res.send("Hello from Frontend Service!");
 });
 
-app.listen(3000, () => console.log('Frontend listening on 3000'));
+app.listen(PORT, () => {
+  console.log(`Frontend running on port ${PORT}`);
+});
 
