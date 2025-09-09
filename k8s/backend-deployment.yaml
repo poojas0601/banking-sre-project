@@ -1,0 +1,33 @@
+apiVersion: apps/v1              # Using Deployment API from apps/v1 (stable)
+kind: Deployment                  # Resource type is Deployment
+metadata:
+  name: backend-dev               # Name of the Deployment
+  labels:
+    app: backend                  # Labels help identify and select resources
+spec:
+  replicas: 1                     # Dev environment: 1 pod is enough
+  selector:
+    matchLabels:
+      app: backend                # Deployment manages pods with this label
+  template:
+    metadata:
+      labels:
+        app: backend              # Labels inside pod; must match selector
+    spec:
+      containers:
+        - name: backend-text
+          image: poojas06/backend-app:1.0  # Docker image from Docker Hub
+          imagePullPolicy: Always                       # Always pull latest image in Dev
+          ports:
+            - containerPort: 5000                      # Port container listens on
+          env:
+            - name: ENVIRONMENT
+              value: "dev"                             # Environment variable for Dev config
+          resources:
+            requests:                                   # Minimum resources for pod
+              memory: "128Mi"
+              cpu: "250m"
+            limits:                                     # Maximum resources allowed
+              memory: "256Mi"
+              cpu: "500m"
+

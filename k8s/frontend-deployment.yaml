@@ -1,0 +1,33 @@
+apiVersion: apps/v1              # We are creating a Deployment (managed set of pods) using stable apps/v1 API
+kind: Deployment                  # Resource type is Deployment
+metadata:
+  name: frontend-dev              # Name of the Deployment (unique in the namespace)
+  labels:
+    app: frontend                 # Labels help identify resources; useful for selectors and grouping
+spec:
+  replicas: 1                     # Number of pod replicas; Dev environment usually only needs 1
+  selector:
+    matchLabels:
+      app: frontend               # Tells Deployment which pods it manages (must match pod template labels)
+  template:
+    metadata:
+      labels:
+        app: frontend             # Labels for pods; important for Deployment selector & Service targeting
+    spec:
+      containers:
+        - name: frontend-text       # Name of the container
+          image: poojas06/frontend-app:1.0  # Docker image from Docker Hub
+          imagePullPolicy: Always        # Always pull latest image in Dev to reflect changes immediately
+          ports:
+            - containerPort: 3000       # Port the app listens on inside the container
+          env:
+            - name: ENVIRONMENT
+              value: "dev"             # Environment variable; app can detect it’s in dev mode
+          resources:
+            requests:                   # Minimum resources guaranteed for this pod
+              memory: "128Mi"
+              cpu: "250m"
+            limits:                     # Maximum resources allowed to prevent resource hogging
+              memory: "256Mi"
+              cpu: "500m"
+
