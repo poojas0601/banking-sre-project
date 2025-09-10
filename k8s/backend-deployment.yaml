@@ -23,11 +23,4 @@ spec:
           env:
             - name: ENVIRONMENT
               value: "dev"                             # Environment variable for Dev config
-          resources:
-            requests:                                   # Minimum resources for pod
-              memory: "128Mi"
-              cpu: "250m"
-            limits:                                     # Maximum resources allowed
-              memory: "256Mi"
-              cpu: "500m"
 
