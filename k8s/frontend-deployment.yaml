@@ -5,7 +5,7 @@ metadata:
   labels:
     app: frontend                 # Labels help identify resources; useful for selectors and grouping
 spec:
-  replicas: 1                     # Number of pod replicas; Dev environment usually only needs 1
+  replicas: 1                   # Number of pod replicas; Dev environment usually only needs 1
   selector:
     matchLabels:
       app: frontend               # Tells Deployment which pods it manages (must match pod template labels)
@@ -23,11 +23,3 @@ spec:
           env:
             - name: ENVIRONMENT
               value: "dev"             # Environment variable; app can detect it’s in dev mode
-          resources:
-            requests:                   # Minimum resources guaranteed for this pod
-              memory: "128Mi"
-              cpu: "250m"
-            limits:                     # Maximum resources allowed to prevent resource hogging
-              memory: "256Mi"
-              cpu: "500m"
-
