@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: banking-ingress
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.class: "nginx"   # tells it to use nginx ingress controller
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /frontend
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend-dev-service   # your frontend service name
+                port:
+                  number: 80
+          - path: /backend
+            pathType: Prefix
+            backend:
+              service:
+                name: backend-dev-service    # your backend service name
+                port:
+                  number: 80
+
